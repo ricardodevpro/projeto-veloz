@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASS}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  pedidos:
+    build: ./services/pedidos
+    env_file:
+      - .env
+    ports:
+      - "3001:3000"
+
+  estoque:
+    build: ./services/estoque
+    ports:
+      - "3003:3000"
+
+  pagamentos:
+    build: ./services/pagamentos
+    ports:
+      - "3002:3000"
+
+  gateway:
+    build: ./services/gateway
+    ports:
+      - "3000:3000"
+    depends_on:
+      - pedidos
+      - estoque
+      - pagamentos
+
+volumes:
+  pgdata:

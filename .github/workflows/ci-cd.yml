@@ -1,0 +1,21 @@
+stages:
+  - install
+  - test
+  - build
+  - deploy
+
+install:
+  script:
+    - npm install
+
+test:
+  script:
+    - npm test
+
+build:
+  script:
+    - docker build -t projeto-veloz-pedidos .
+
+deploy:
+  script:
+    - docker compose up -d
